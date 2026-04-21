@@ -1,0 +1,61 @@
+<header>
+    <a routerLink="/home">Home</a>
+    <a routerLink="/works">Works</a>
+</header>
+
+<main>
+    <section class="home">
+        <div class="text">
+            <h1>Hi, I am John, <br>
+            Creative Technologist</h1>
+            <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+            <button>Download Resume</button>
+        </div>
+        <div class="image">
+            <img src="/john.png" alt="home">
+        </div>
+    </section>
+
+    <section class="posts">
+        <p>Recent posts</p>
+        <div class="post">
+            <div class="post-body">
+                <h2>Making a design system from scratch</h2>
+                <div class="post-text">
+                    <p>12 Feb 2020</p>
+                    <p>|</p>
+                    <p>Design, Pattern</p>
+                </div>
+                <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+            </div>
+            <div class="post-body">
+                <h2>Making a design system from scratch</h2>
+                <div class="post-text">
+                    <p>12 Feb 2020</p>
+                    <p>|</p>
+                    <p>Design, Pattern</p>
+                </div>
+                <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="work"> <br>
+        <h3>Featured works</h3>
+        @for (work of works(); track work.id) {
+            <div>
+            <a [routerLink]="['/works', work.id]">
+                <div class="work-body">
+                    <img [src]="work.main_img" alt="{{ work.title }}" />
+                    <div class="work-text">
+                        <h2>{{ work.title }}</h2>
+                        <p class="year">{{ work.year }}</p>
+                        <p>{{ work.text }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        }
+    </section>
+    
+</main>

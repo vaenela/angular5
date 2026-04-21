@@ -1,0 +1,53 @@
+<header>
+    <a routerLink="/home">Home</a>
+    <a routerLink="/works">Works</a>
+</header>
+
+@if (work()) {
+  <main class="single-work">
+    <div class="container">
+      <h1 class="work-title">{{ work()!.full_title}}</h1>
+      
+      <div class="work-info">
+        <span class="year">{{ work()!.year }}</span>
+        <span class="category">{{ work()!.tags[0] }}</span>
+      </div>
+
+      <p class="work-description">{{ work()!.text }}</p>
+
+      <div class="work-img">
+        <img [src]="work()!.main_img" [alt]="work()!.title">
+      </div>
+
+      <div class="work-content">
+        @for (contentItem of work()!.content; track contentItem) {
+          <div class="content">
+            @if (contentItem[0] === 'h1') {
+              <h1 class="content-h1">
+                {{ contentItem[1] }}
+              </h1>
+            }
+
+            @if (contentItem[0] === 'h2') {
+              <h2 class="content-h2">
+                {{ contentItem[1] }}
+              </h2>
+            }
+
+            @if (contentItem[0] === 'img') {
+              <div class="content-image">
+                <img [src]="contentItem[1]" alt="Content image">
+              </div>
+            }
+
+            @if (contentItem[0] === 'text') {
+              <p class="content-text">
+                {{ contentItem[1] }}
+              </p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </main>
+}

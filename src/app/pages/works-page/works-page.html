@@ -1,0 +1,25 @@
+<header>
+  <a href="/">Home</a>
+  <a href="/works">Works</a>
+</header>
+
+<main>
+  <section class="work"> <br>
+      <h3>Featured works</h3>
+      @for (work of works(); track work.id) {
+            <div>
+             <a [routerLink]="['/works', work.id]">
+                <div class="work-body">
+                    <img [src]="work.main_img" alt="{{ work.title }}" />
+                    <div class="work-text">
+                        <h2>{{ work.title }}</h2>
+                        <p class="year">{{ work.year }}</p>
+                        <p>{{ work.text }}</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        }
+  </section>
+  
+</main>
